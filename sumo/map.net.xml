@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SUMO Road Network File — VANET Sybil Attack Detection
+    ======================================================
+    This file defines the road network for the VANET simulation.
+    The network is a grid layout centered around the RSU position (500, 500).
+    Vehicles travel along these roads while communicating with RSU1.
+    
+    Network Layout:
+    - 4x4 grid of intersections centered at (500, 500)
+    - Each road segment is approximately 250m long
+    - Covers area from (0, 0) to (1000, 1000)
+    - RSU1 is positioned at (500, 500) with 500m communication range
+-->
+<net version="1.16" junctionCornerDetail="5" limitTurnSpeed="5.50"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <!-- ======================== -->
+    <!-- JUNCTION DEFINITIONS     -->
+    <!-- ======================== -->
+    <!-- 5x5 grid of junctions covering 0-1000m in both X and Y -->
+
+    <!-- Row 0 (Y=0) -->
+    <junction id="J0_0" type="priority" x="0.00" y="0.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J1_0" type="priority" x="250.00" y="0.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J2_0" type="priority" x="500.00" y="0.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J3_0" type="priority" x="750.00" y="0.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J4_0" type="priority" x="1000.00" y="0.00" incLanes="" intLanes="" shape=""/>
+
+    <!-- Row 1 (Y=250) -->
+    <junction id="J0_1" type="priority" x="0.00" y="250.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J1_1" type="priority" x="250.00" y="250.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J2_1" type="priority" x="500.00" y="250.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J3_1" type="priority" x="750.00" y="250.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J4_1" type="priority" x="1000.00" y="250.00" incLanes="" intLanes="" shape=""/>
+
+    <!-- Row 2 (Y=500) — RSU1 is at J2_2 (500, 500) -->
+    <junction id="J0_2" type="priority" x="0.00" y="500.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J1_2" type="priority" x="250.00" y="500.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J2_2" type="priority" x="500.00" y="500.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J3_2" type="priority" x="750.00" y="500.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J4_2" type="priority" x="1000.00" y="500.00" incLanes="" intLanes="" shape=""/>
+
+    <!-- Row 3 (Y=750) -->
+    <junction id="J0_3" type="priority" x="0.00" y="750.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J1_3" type="priority" x="250.00" y="750.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J2_3" type="priority" x="500.00" y="750.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J3_3" type="priority" x="750.00" y="750.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J4_3" type="priority" x="1000.00" y="750.00" incLanes="" intLanes="" shape=""/>
+
+    <!-- Row 4 (Y=1000) -->
+    <junction id="J0_4" type="priority" x="0.00" y="1000.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J1_4" type="priority" x="250.00" y="1000.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J2_4" type="priority" x="500.00" y="1000.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J3_4" type="priority" x="750.00" y="1000.00" incLanes="" intLanes="" shape=""/>
+    <junction id="J4_4" type="priority" x="1000.00" y="1000.00" incLanes="" intLanes="" shape=""/>
+
+    <!-- ============================ -->
+    <!-- EDGE DEFINITIONS             -->
+    <!-- ============================ -->
+    <!-- Horizontal edges (West to East) -->
+
+    <!-- Row 0 -->
+    <edge id="E_0_0_to_1_0" from="J0_0" to="J1_0" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_1_0_to_2_0" from="J1_0" to="J2_0" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_2_0_to_3_0" from="J2_0" to="J3_0" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_3_0_to_4_0" from="J3_0" to="J4_0" priority="1" numLanes="2" speed="30.00"/>
+
+    <!-- Row 1 -->
+    <edge id="E_0_1_to_1_1" from="J0_1" to="J1_1" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_1_1_to_2_1" from="J1_1" to="J2_1" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_2_1_to_3_1" from="J2_1" to="J3_1" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_3_1_to_4_1" from="J3_1" to="J4_1" priority="1" numLanes="2" speed="30.00"/>
+
+    <!-- Row 2 (main RSU row) -->
+    <edge id="E_0_2_to_1_2" from="J0_2" to="J1_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_1_2_to_2_2" from="J1_2" to="J2_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_2_to_3_2" from="J2_2" to="J3_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_3_2_to_4_2" from="J3_2" to="J4_2" priority="2" numLanes="2" speed="30.00"/>
+
+    <!-- Row 3 -->
+    <edge id="E_0_3_to_1_3" from="J0_3" to="J1_3" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_1_3_to_2_3" from="J1_3" to="J2_3" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_2_3_to_3_3" from="J2_3" to="J3_3" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_3_3_to_4_3" from="J3_3" to="J4_3" priority="1" numLanes="2" speed="30.00"/>
+
+    <!-- Row 4 -->
+    <edge id="E_0_4_to_1_4" from="J0_4" to="J1_4" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_1_4_to_2_4" from="J1_4" to="J2_4" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_2_4_to_3_4" from="J2_4" to="J3_4" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_3_4_to_4_4" from="J3_4" to="J4_4" priority="1" numLanes="2" speed="30.00"/>
+
+    <!-- Reverse horizontal edges (East to West) -->
+    <edge id="E_1_0_to_0_0" from="J1_0" to="J0_0" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_2_0_to_1_0" from="J2_0" to="J1_0" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_3_0_to_2_0" from="J3_0" to="J2_0" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_4_0_to_3_0" from="J4_0" to="J3_0" priority="1" numLanes="2" speed="30.00"/>
+
+    <edge id="E_1_2_to_0_2" from="J1_2" to="J0_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_2_to_1_2" from="J2_2" to="J1_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_3_2_to_2_2" from="J3_2" to="J2_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_4_2_to_3_2" from="J4_2" to="J3_2" priority="2" numLanes="2" speed="30.00"/>
+
+    <!-- Vertical edges (South to North) -->
+    <!-- Column 0 -->
+    <edge id="E_0_0_to_0_1" from="J0_0" to="J0_1" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_0_1_to_0_2" from="J0_1" to="J0_2" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_0_2_to_0_3" from="J0_2" to="J0_3" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_0_3_to_0_4" from="J0_3" to="J0_4" priority="1" numLanes="2" speed="30.00"/>
+
+    <!-- Column 2 (RSU column) -->
+    <edge id="E_2_0_to_2_1" from="J2_0" to="J2_1" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_1_to_2_2" from="J2_1" to="J2_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_2_to_2_3" from="J2_2" to="J2_3" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_3_to_2_4" from="J2_3" to="J2_4" priority="2" numLanes="2" speed="30.00"/>
+
+    <!-- Column 4 -->
+    <edge id="E_4_0_to_4_1" from="J4_0" to="J4_1" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_4_1_to_4_2" from="J4_1" to="J4_2" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_4_2_to_4_3" from="J4_2" to="J4_3" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_4_3_to_4_4" from="J4_3" to="J4_4" priority="1" numLanes="2" speed="30.00"/>
+
+    <!-- Reverse vertical edges (North to South) -->
+    <edge id="E_0_4_to_0_3" from="J0_4" to="J0_3" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_0_3_to_0_2" from="J0_3" to="J0_2" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_0_2_to_0_1" from="J0_2" to="J0_1" priority="1" numLanes="2" speed="30.00"/>
+    <edge id="E_0_1_to_0_0" from="J0_1" to="J0_0" priority="1" numLanes="2" speed="30.00"/>
+
+    <edge id="E_2_4_to_2_3" from="J2_4" to="J2_3" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_3_to_2_2" from="J2_3" to="J2_2" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_2_to_2_1" from="J2_2" to="J2_1" priority="2" numLanes="2" speed="30.00"/>
+    <edge id="E_2_1_to_2_0" from="J2_1" to="J2_0" priority="2" numLanes="2" speed="30.00"/>
+
+</net>

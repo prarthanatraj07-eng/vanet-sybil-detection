@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SUMO Vehicle Routes File — VANET Sybil Attack Detection
+    =======================================================
+    This file defines vehicle types and routes for the VANET simulation.
+    
+    Vehicle Configuration:
+    - Type: Car (vClass="passenger")
+    - Vehicles: V1 through V350 (vehicle count varies per scenario: 50-350)
+    - All vehicles use pre-defined routes through the grid network
+    - Vehicles are distributed across multiple routes to simulate realistic traffic
+    
+    Routes:
+    - Multiple routes defined to distribute vehicles across the road network
+    - Routes pass through/near the RSU at position (500, 500)
+    - Departure times are staggered to simulate realistic traffic flow
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- ======================== -->
+    <!-- VEHICLE TYPE DEFINITION  -->
+    <!-- ======================== -->
+    <!-- All vehicles are of type "Car" with standard passenger vehicle parameters -->
+    <vType id="Car" accel="2.6" decel="4.5" sigma="0.5" length="5" minGap="2.5"
+           maxSpeed="30" guiShape="passenger" vClass="passenger"
+           color="0,255,0"/>
+
+    <!-- ======================== -->
+    <!-- ROUTE DEFINITIONS        -->
+    <!-- ======================== -->
+    <!-- Route 1: West to East through RSU zone (Row 2) -->
+    <route id="route_WE" edges="E_0_2_to_1_2 E_1_2_to_2_2 E_2_2_to_3_2 E_3_2_to_4_2"/>
+
+    <!-- Route 2: East to West through RSU zone (Row 2) -->
+    <route id="route_EW" edges="E_4_2_to_3_2 E_3_2_to_2_2 E_2_2_to_1_2 E_1_2_to_0_2"/>
+
+    <!-- Route 3: South to North through RSU zone (Column 2) -->
+    <route id="route_SN" edges="E_2_0_to_2_1 E_2_1_to_2_2 E_2_2_to_2_3 E_2_3_to_2_4"/>
+
+    <!-- Route 4: North to South through RSU zone (Column 2) -->
+    <route id="route_NS" edges="E_2_4_to_2_3 E_2_3_to_2_2 E_2_2_to_2_1 E_2_1_to_2_0"/>
+
+    <!-- Route 5: West to East (Row 0 — southern boundary) -->
+    <route id="route_WE_south" edges="E_0_0_to_1_0 E_1_0_to_2_0 E_2_0_to_3_0 E_3_0_to_4_0"/>
+
+    <!-- Route 6: South to North (Column 0 — western boundary) -->
+    <route id="route_SN_west" edges="E_0_0_to_0_1 E_0_1_to_0_2 E_0_2_to_0_3 E_0_3_to_0_4"/>
+
+    <!-- Route 7: South to North (Column 4 — eastern boundary) -->
+    <route id="route_SN_east" edges="E_4_0_to_4_1 E_4_1_to_4_2 E_4_2_to_4_3 E_4_3_to_4_4"/>
+
+    <!-- ======================== -->
+    <!-- VEHICLE DEFINITIONS      -->
+    <!-- ======================== -->
+    <!-- 
+        Vehicles V1 through V350 are defined below.
+        In actual simulation runs, the vehicle count is varied:
+        50, 100, 150, 200, 250, 300, 350
+        
+        Vehicles are distributed across routes and have staggered departure times.
+        The depart="triggered" attribute can be used for TraCI-controlled departures.
+        Here we use time-based departures for standalone SUMO runs.
+    -->
+
+    <!-- Batch 1: Vehicles V1-V50 (used in all scenarios) -->
+    <vehicle id="V1" type="Car" depart="0.00" route="route_WE"/>
+    <vehicle id="V2" type="Car" depart="0.50" route="route_EW"/>
+    <vehicle id="V3" type="Car" depart="1.00" route="route_SN"/>
+    <vehicle id="V4" type="Car" depart="1.50" route="route_NS"/>
+    <vehicle id="V5" type="Car" depart="2.00" route="route_WE"/>
+    <vehicle id="V6" type="Car" depart="2.50" route="route_EW"/>
+    <vehicle id="V7" type="Car" depart="3.00" route="route_SN"/>
+    <vehicle id="V8" type="Car" depart="3.50" route="route_NS"/>
+    <vehicle id="V9" type="Car" depart="4.00" route="route_WE_south"/>
+    <vehicle id="V10" type="Car" depart="4.50" route="route_SN_west"/>
+    <vehicle id="V11" type="Car" depart="5.00" route="route_WE"/>
+    <vehicle id="V12" type="Car" depart="5.50" route="route_EW"/>
+    <vehicle id="V13" type="Car" depart="6.00" route="route_SN"/>
+    <vehicle id="V14" type="Car" depart="6.50" route="route_NS"/>
+    <vehicle id="V15" type="Car" depart="7.00" route="route_WE"/>
+    <vehicle id="V16" type="Car" depart="7.50" route="route_EW"/>
+    <vehicle id="V17" type="Car" depart="8.00" route="route_SN"/>
+    <vehicle id="V18" type="Car" depart="8.50" route="route_NS"/>
+    <vehicle id="V19" type="Car" depart="9.00" route="route_SN_east"/>
+    <vehicle id="V20" type="Car" depart="9.50" route="route_WE"/>
+    <vehicle id="V21" type="Car" depart="10.00" route="route_EW"/>
+    <vehicle id="V22" type="Car" depart="10.50" route="route_SN"/>
+    <vehicle id="V23" type="Car" depart="11.00" route="route_NS"/>
+    <vehicle id="V24" type="Car" depart="11.50" route="route_WE"/>
+    <vehicle id="V25" type="Car" depart="12.00" route="route_EW"/>
+    <vehicle id="V26" type="Car" depart="12.50" route="route_SN"/>
+    <vehicle id="V27" type="Car" depart="13.00" route="route_NS"/>
+    <vehicle id="V28" type="Car" depart="13.50" route="route_WE_south"/>
+    <vehicle id="V29" type="Car" depart="14.00" route="route_SN_west"/>
+    <vehicle id="V30" type="Car" depart="14.50" route="route_WE"/>
+    <vehicle id="V31" type="Car" depart="15.00" route="route_EW"/>
+    <vehicle id="V32" type="Car" depart="15.50" route="route_SN"/>
+    <vehicle id="V33" type="Car" depart="16.00" route="route_NS"/>
+    <vehicle id="V34" type="Car" depart="16.50" route="route_WE"/>
+    <vehicle id="V35" type="Car" depart="17.00" route="route_EW"/>
+    <vehicle id="V36" type="Car" depart="17.50" route="route_SN"/>
+    <vehicle id="V37" type="Car" depart="18.00" route="route_NS"/>
+    <vehicle id="V38" type="Car" depart="18.50" route="route_SN_east"/>
+    <vehicle id="V39" type="Car" depart="19.00" route="route_WE"/>
+    <vehicle id="V40" type="Car" depart="19.50" route="route_EW"/>
+    <vehicle id="V41" type="Car" depart="20.00" route="route_SN"/>
+    <vehicle id="V42" type="Car" depart="20.50" route="route_NS"/>
+    <vehicle id="V43" type="Car" depart="21.00" route="route_WE"/>
+    <vehicle id="V44" type="Car" depart="21.50" route="route_EW"/>
+    <vehicle id="V45" type="Car" depart="22.00" route="route_SN"/>
+    <vehicle id="V46" type="Car" depart="22.50" route="route_NS"/>
+    <vehicle id="V47" type="Car" depart="23.00" route="route_WE_south"/>
+    <vehicle id="V48" type="Car" depart="23.50" route="route_SN_west"/>
+    <vehicle id="V49" type="Car" depart="24.00" route="route_WE"/>
+    <vehicle id="V50" type="Car" depart="24.50" route="route_EW"/>
+
+    <!-- 
+        NOTE: Additional vehicles V51-V350 would be generated programmatically
+        for larger scenarios (100-350 vehicles). In the Python standalone pipeline,
+        data_generator.py creates all vehicle data internally.
+        For SUMO runs, use SUMO's randomTrips.py tool to generate additional vehicles:
+        
+        python $SUMO_HOME/tools/randomTrips.py -n map.net.xml -r vehicles.rou.xml \
+            -e 100 -p 0.5 --vehicle-class passenger --trip-attributes="type=\"Car\""
+    -->
+
+</routes>

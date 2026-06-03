@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SUMO Configuration File — VANET Sybil Attack Detection
+    ======================================================
+    This file configures the SUMO simulation for the VANET environment.
+    
+    Configuration:
+    - Network: map.net.xml (grid road layout centered at RSU position 500,500)
+    - Routes: vehicles.rou.xml (vehicle routes and types)
+    - Simulation time: 0 to 100 seconds (matching Python pipeline duration)
+    - Step length: 1 second (matching timestamp intervals)
+    - TraCI port: 8813 (for Veins/OMNeT++ connection)
+-->
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <!-- ======================== -->
+    <!-- INPUT FILES              -->
+    <!-- ======================== -->
+    <input>
+        <!-- Road network definition -->
+        <net-file value="map.net.xml"/>
+        <!-- Vehicle routes and types -->
+        <route-files value="vehicles.rou.xml"/>
+    </input>
+
+    <!-- ======================== -->
+    <!-- SIMULATION TIME          -->
+    <!-- ======================== -->
+    <time>
+        <!-- Start time in seconds -->
+        <begin value="0"/>
+        <!-- End time in seconds (100 seconds = 10 VDF challenge rounds at 10s intervals) -->
+        <end value="100"/>
+        <!-- Step length in seconds (1 second intervals for position/speed recording) -->
+        <step-length value="1.0"/>
+    </time>
+
+    <!-- ======================== -->
+    <!-- PROCESSING OPTIONS       -->
+    <!-- ======================== -->
+    <processing>
+        <!-- Allow vehicles to teleport if stuck (prevents simulation deadlocks) -->
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <!-- ======================== -->
+    <!-- TRACI CONNECTION         -->
+    <!-- ======================== -->
+    <traci_server>
+        <!-- Port for TraCI connection (Veins/OMNeT++ bridge) -->
+        <remote-port value="8813"/>
+    </traci_server>
+
+    <!-- ======================== -->
+    <!-- OUTPUT CONFIGURATION     -->
+    <!-- ======================== -->
+    <output>
+        <!-- Full output for vehicle positions and speeds at each timestep -->
+        <fcd-output value="fcd_output.xml"/>
+        <!-- Summary statistics -->
+        <summary-output value="summary.xml"/>
+    </output>
+
+    <!-- ======================== -->
+    <!-- GUI SETTINGS             -->
+    <!-- ======================== -->
+    <gui_only>
+        <!-- Start simulation immediately when using SUMO-GUI -->
+        <start value="true"/>
+    </gui_only>
+
+</configuration>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Veins Configuration File — VANET Sybil Attack Detection
+    ========================================================
+    This file configures the Veins TraCI bridge that connects
+    SUMO (traffic simulation) to OMNeT++ (network simulation).
+    
+    Veins acts as the middleware enabling:
+    - SUMO to provide real-time vehicle positions, speeds, and routes
+    - OMNeT++ to handle wireless communication between vehicles, RSU, and Fog Node
+    
+    TraCI (Traffic Control Interface) is used for bidirectional communication
+    between SUMO and OMNeT++, allowing the network simulation to react to
+    vehicle mobility events and vice versa.
+-->
+<launch>
+    <!-- ======================== -->
+    <!-- SUMO CONFIGURATION       -->
+    <!-- ======================== -->
+    <!-- Path to SUMO configuration file -->
+    <copy file="../sumo/simulation.sumocfg" />
+    <copy file="../sumo/map.net.xml" />
+    <copy file="../sumo/vehicles.rou.xml" />
+
+    <!-- ======================== -->
+    <!-- SUMO LAUNCH PARAMETERS   -->
+    <!-- ======================== -->
+    <!-- 
+        Launch SUMO with the following parameters:
+        - Use sumo-gui for visual simulation or sumo for headless mode
+        - Configuration file: simulation.sumocfg
+        - Step length: 1 second (matching OMNeT++ update interval)
+        - Port: 8813 (matching omnetpp.ini traci_server port)
+    -->
+    <launch>
+        <basedir path="../sumo" />
+        <seed value="0" />
+        
+        <!-- SUMO executable configuration -->
+        <!-- Use "sumo" for headless mode, "sumo-gui" for GUI mode -->
+        <config name="simulation.sumocfg" />
+        
+        <!-- TraCI connection settings -->
+        <!-- Port must match the one in omnetpp.ini (8813) -->
+        <port value="8813" />
+    </launch>
+
+    <!-- ======================== -->
+    <!-- VEINS MODULE MAPPING     -->
+    <!-- ======================== -->
+    <!--
+        Maps SUMO vehicle types to OMNeT++ module types.
+        All vehicles of type "Car" in SUMO are mapped to VehicleApp in OMNeT++.
+        
+        Vehicle attributes from SUMO (position, speed, route) are automatically
+        communicated to the corresponding OMNeT++ module through TraCI.
+    -->
+
+    <!-- ======================== -->
+    <!-- COMMUNICATION PARAMETERS -->
+    <!-- ======================== -->
+    <!--
+        Wireless communication parameters for 802.11p (WAVE):
+        - Vehicle communication range: 300 meters
+        - RSU communication range: 500 meters
+        - Channel: CCH (Control Channel, 178)
+        - Data rate: 6 Mbps (default for 802.11p)
+        
+        These parameters affect how vehicles discover and communicate with
+        the RSU and indirectly affect the VDF challenge/response timing.
+    -->
+
+    <!-- ======================== -->
+    <!-- SIMULATION PARAMETERS    -->
+    <!-- ======================== -->
+    <!--
+        Key simulation parameters:
+        - Simulation duration: 100 seconds (10 VDF challenge rounds × 10s interval)
+        - Update interval: 1 second (position/speed data collection)
+        - Vehicle count: Varies per scenario (50, 100, 150, 200, 250, 300, 350)
+        - RSU position: (500, 500) — fixed
+        - Fog Node: F1 — connected to RSU1
+        
+        VDF Challenge Timing:
+        - Challenge interval: 10 seconds (new nonce each round)
+        - Delay parameter: t = 5 (fixed)
+        - Modulus: N = 1009 (fixed)
+        
+        The Veins bridge ensures that position and speed data from SUMO
+        are available to the OMNeT++ modules for spatial score computation.
+    -->
+</launch>
